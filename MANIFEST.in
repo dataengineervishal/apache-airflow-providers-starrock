@@ -1,0 +1,4 @@
+include README.md
+include LICENSE
+include provider.yaml
+recursive-include starrocks/example_dags *.py

@@ -1,0 +1,18 @@
+name: "StarRocks"
+description: "Third-party Apache Airflow Provider for StarRocks database"
+version: "0.0.1"
+hook-class-names:
+  - starrocks.hooks.starrocks.StarRocksHook
+operators:
+  - starrocks.operators.starrocks_operator.StarRocksOperator
+sensors:
+  - starrocks.sensors.starrocks_sensor.StarRocksSensor
+connection-types:
+  - starrocks
+dependencies:
+  - apache-airflow>=2.5.0
+  - mysqlclient>=2.1.0
+integrations:
+  - name: "StarRocks"
+    external-docs-url: "https://starrocks.io/"
+    logo: "https://starrocks.io/favicon.ico"
