@@ -1,7 +1,7 @@
 """
-Example DAG demonstrating usage of StarRocksProvider.
+Example DAG demonstrating usage of StarRocksProvider with StarRocksOperator.
 
-Replace with working DAG once your provider is complete.
+Replace with a working DAG once your provider is complete.
 """
 
 from airflow import DAG
@@ -19,5 +19,9 @@ with DAG(
     run_sql = StarRocksOperator(
         task_id="run_starrocks_sql",
         sql="SELECT 1;",
-        starrocks_conn_id="starrocks_default",
+        host="localhost",         # replace with your FE host
+        port=9030,                # default StarRocks MySQL port
+        user="root",              # replace with your username
+        password="your_password", # replace with your password
+        database="test_db",       # replace with your database
     )
